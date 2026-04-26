@@ -1,0 +1,32 @@
+#include <stdio.h>
+
+void roots(int a, int b, int c) {
+    if (a == 0) {
+        printf("Not Quadratic\n");
+        return;
+    }
+
+    int D = b*b - 4*a*c;
+
+    if (D > 0)
+        printf("Real\n");
+    else if (D == 0)
+        printf("Equal\n");
+    else
+        printf("Imaginary\n");
+}
+
+int main() {
+    int a[] = {0,1,50,99,100,50,50,50,50,50,50,50,50};
+    int b[] = {50,50,50,50,50,0,1,99,100,50,50,50,50};
+    int c[] = {50,50,50,50,50,50,50,50,50,0,1,99,100};
+
+    printf("Test\t a\t b\t c\t Result\n");
+
+    for (int i = 0; i < 13; i++) {
+        printf("%d\t %d\t %d\t %d\t ", i+1, a[i], b[i], c[i]);
+        roots(a[i], b[i], c[i]);
+    }
+
+    return 0;
+}
