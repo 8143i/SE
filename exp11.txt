@@ -1,0 +1,64 @@
+package demo; 
+import org.openqa.selenium.By; 
+import org.openqa.selenium.WebDriver; 
+import org.openqa.selenium.WebElement; 
+import org.openqa.selenium.edge.EdgeDriver; 
+ 
+public class gcd { 
+    public static void main(String[] args) { 
+System.setProperty("webdriver.edge.driver","C:\\edgedriver\\msedgedriver.exe"); 
+      WebDriver driver = new EdgeDriver(); 
+        driver.manage().window().maximize(); 
+ 
+        try { 
+            driver.get("file:///D:/gcd.html"); 
+ 
+            WebElement num1Input = driver.findElement(By.id("num1")); 
+            WebElement num2Input = driver.findElement(By.id("num2")); 
+            WebElement calculateButton = 
+driver.findElement(By.xpath("//button[text()='Calculate GCD']")); 
+ 
+            num1Input.sendKeys("5"); 
+            num2Input.sendKeys("6"); 
+ 
+            calculateButton.click(); 
+            Thread.sleep(2000); 
+ 
+            WebElement result = driver.findElement(By.id("result")); 
+            System.out.println("Test Result: " + result.getText()); 
+        } catch (InterruptedException e) { 
+            e.printStackTrace(); 
+        } 
+    } 
+} 
+
+ 
+HTML CODE: 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>GCD Calculator</title> 
+<script> 
+    function calculateGCD() { 
+        var num1 = parseInt(document.getElementById("num1").value); 
+        var num2 = parseInt(document.getElementById("num2").value); 
+ 
+        while (num2 !== 0) { 
+            var temp = num2; 
+            num2 = num1 % num2; 
+            num1 = temp; 
+        } 
+ 
+        document.getElementById("result").innerHTML = "GCD is: " + num1; 
+    } 
+</script> 
+</head> 
+<body> 
+    <h1>GCD Calculator</h1> 
+    <p>Enter two numbers to find their GCD:</p> 
+    <input type="number" id="num1" placeholder="Enter first number" required> 
+    <input type="number" id="num2" placeholder="Enter second number" required> 
+    <button onclick="calculateGCD()">Calculate GCD</button> 
+    <p id="result"></p> 
+</body> 
+</html>
